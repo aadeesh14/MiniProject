@@ -1,0 +1,97 @@
+/* ===== Global reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Full screen container ===== */
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #000000, #0a0a0a);
+  color: #ffffff;
+}
+
+
+
+/* ===== Top-left content ===== */
+.welcome-content {
+  max-width: 700px;
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  text-align: left;
+}
+
+/* ===== Gradient text ===== */
+.gradient-text{ 
+  background-image: linear-gradient(
+    135deg,
+    #cc2929 0%,
+    #9d2828 45%,
+    #d22a2a 75%,
+    #d62929 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ===== Title ===== */
+.welcome-title {
+  font-size: clamp(56px, 7vw, 96px);
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+/* ===== Subtitle & text (same color) ===== */
+.welcome-subtitle,
+.welcome-text {
+  color: #ffffff;
+}
+
+/* ===== Subtitle ===== */
+.welcome-subtitle {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ===== Text ===== */
+.welcome-text {
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.6;
+  max-width: 620px;
+  opacity: 0.9;
+}
+
+/* ===== Button ===== */
+.welcome-btn {
+  margin-top: 10px;
+  width: fit-content;
+  padding: 14px 26px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.welcome-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(220, 38, 38, 0.55);
+}
+
+.welcome-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.35);
+}
