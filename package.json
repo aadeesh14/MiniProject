@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "name": "1",
   "private": true,
   "version": "0.0.0",
@@ -25,9 +24,5 @@
     "eslint-plugin-react-refresh": "^0.4.22",
     "globals": "^16.4.0",
     "vite": "^7.1.7"
-=======
-  "dependencies": {
-    "react-router-dom": "^7.13.0"
->>>>>>> 32e0593 (Updated project files)
   }
 }
