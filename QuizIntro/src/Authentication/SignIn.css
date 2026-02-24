@@ -1,0 +1,135 @@
+/* ===== Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Page ===== */
+.signin-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.15), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 45%),
+    linear-gradient(135deg, #0a0a0f, #050507);
+}
+
+/* ===== Card ===== */
+.signin-form {
+  width: 400px; /* widened from 340 */
+  padding: 40px 34px;
+  background: rgba(20, 20, 25, 0.92);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(16, 185, 129, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== Header ===== */
+.signin-header h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.signin-header p {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+/* ===== Inputs ===== */
+.input-group {
+  position: relative;
+}
+
+.signin-form input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f5f5f5;
+  font-size: 14px;
+  border-radius: 12px;
+  border: 1px solid #2a2a2f;
+  transition: all 0.25s ease;
+}
+
+.signin-form input::placeholder {
+  color: #6b7280;
+}
+
+.signin-form input:focus {
+  outline: none;
+  border-color: #10b981;
+  background: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* ===== Button ===== */
+.signin-btn {
+  margin-top: 6px;
+  height: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+  transition: all 0.25s ease;
+}
+
+.signin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 35px rgba(16, 185, 129, 0.45);
+}
+
+.signin-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== Forgot password ===== */
+.forgot-link {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 14px;
+  color: #9ca3af;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  color: #10b981;
+}
+
+/* ===== Signup redirect ===== */
+.signup-redirect {
+  text-align: center;
+  font-size: 14px;
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+.signup-redirect a {
+  color: #10b981;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-redirect a:hover {
+  text-decoration: underline;
+}

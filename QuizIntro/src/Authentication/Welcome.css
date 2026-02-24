@@ -1,0 +1,118 @@
+/* ===== Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Page ===== */
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;              /* centered now */
+  justify-content: center;          /* centered now */
+  background:
+    radial-gradient(circle at top right, rgba(16,185,129,0.12), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(16,185,129,0.08), transparent 45%),
+    linear-gradient(135deg, #0a0a0f, #050507);
+  color: #ffffff;
+  padding: 40px 24px;
+}
+
+/* ===== Content ===== */
+.welcome-content {
+  max-width: 720px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== Badge ===== */
+.welcome-badge {
+  align-self: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16,185,129,0.12);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(16,185,129,0.25);
+  width: fit-content;
+}
+
+/* ===== Title ===== */
+.welcome-title {
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ===== Gradient accent ===== */
+.gradient-text {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ===== Description ===== */
+.welcome-text {
+  font-size: 16px;
+  color: #9ca3af;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== Actions ===== */
+.welcome-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* ===== Primary button ===== */
+.welcome-btn {
+  padding: 14px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 12px 28px rgba(16,185,129,0.35);
+  transition: all 0.25s ease;
+}
+
+.welcome-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(16,185,129,0.45);
+}
+
+.welcome-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== Secondary button ===== */
+.logout-btn {
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 12px;
+  border: 1px solid #2a2a2f;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+  color: #ffffff;
+  border-color: #10b981;
+}
