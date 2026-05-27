@@ -1,16 +1,187 @@
-# React + Vite
+# SkillsBridge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+SkillsBridge is a personalized learning and skill development platform designed to help users track their learning journey, identify weak areas, and access curated learning resources based on their selected domain and progress.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The platform provides dynamic recommendations, progress analytics, authentication, onboarding quizzes, and personalized dashboards for users.
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Features Implemented
 
-## Expanding the ESLint configuration
+## Authentication System
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* Firebase Authentication
+* User Signup
+* User Signin
+* Forgot Password via Email
+* Logout Functionality
+
+## Personalized Skill Onboarding
+
+* Skill Selection
+* Experience Level Selection
+* Topic Selection
+* Completion Percentage Tracking
+
+## Dynamic Dashboard
+
+* Learning Progress Analytics
+* Recommended Topics
+* Strong Areas
+* Needs Improvement Section
+* Achievement Badges
+* Daily Goal Tracking
+
+## Learning Recommendation System
+
+* Dynamic topic recommendations
+* Curated learning resources
+* Video, Documentation, and Practice links
+* Continue Learning functionality
+
+## Backend Integration
+
+* Express.js REST APIs
+* MongoDB Atlas Database
+* Quiz/User Progress Storage
+* API-based Data Handling
+
+## Responsive UI/UX
+
+* Modern dark-themed UI
+* Responsive design
+* Smooth animations
+* Professional dashboard interface
+
+---
+
+# Technology Stack
+
+## Frontend
+
+* React.js
+* React Router DOM
+* CSS3
+* LocalStorage
+
+## Backend
+
+* Node.js
+* Express.js
+* MongoDB Atlas
+* Mongoose
+
+## Authentication
+
+* Firebase Authentication
+
+## Tools & Platforms
+
+* GitHub
+* VS Code
+* Vite
+
+---
+
+# Project Structure
+
+```bash
+SkillsBridge/
+│
+├── Backend/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│
+├── public/
+├── src/
+│   ├── Authentication/
+│   ├── components/
+│   ├── Data/
+│   ├── pages/
+│   ├── Quiz/
+│
+├── package.json
+├── vite.config.js
+├── README.md
+```
+
+# Installation & Execution Steps
+
+## Frontend Setup
+
+```bash
+npm install
+npm run dev
+```
+
+## Backend Setup
+
+```bash
+cd Backend
+npm install
+node server.js
+```
+
+---
+
+# API Routes
+
+## POST
+
+`/api/quiz/save-result`
+
+Stores:
+
+* User Name
+* Email
+* Skill
+* Experience
+* Selected Topics
+* Completion Percentage
+
+## GET
+
+`/api/quiz/all-results`
+
+Fetches all stored user onboarding data.
+
+---
+
+# Future Improvements
+
+* JWT Authentication
+* AI-based Recommendation Engine
+* Resume Builder
+* Learning Streak System
+* Notes Feature
+* Leaderboards
+* Admin Dashboard
+* Deployment
+
+---
+
+# Team Members
+
+* Aadeesh Jain
+* Aalok Shrivastav
+* Aashu Chaturvedi
+
+
+# Screenshots / Output
+About - ![Sign Up](./screenshots/Signup.png)
+About - ![Sign In](./screenshots/Signin.png)
+About - ![Intro](./screenshots/Intro.png)
+About - ![Quiz 1](./screenshots/Quiz1.png)
+About - ![Quiz 2](./screenshots/Quiz2.png)
+About - ![Quiz 3](./screenshots/Quiz3.png)
+About - ![Dashboard](./screenshots/Dashboard.png)
+About - ![Dashboard(2)](./screenshots/dashboard(2).png)
+About - ![Learn](./screenshots/Learn.png)
+About - ![Jobs](./screenshots/Jobs.png)
+About - ![About](./screenshots/About.png)
+
+# Conclusion
+
+SkillsBridge aims to bridge the gap between learning and skill development by providing users with a personalized and interactive learning experience through dynamic recommendations, analytics, and structured learning resources.
