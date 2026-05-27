@@ -1,118 +1,358 @@
-/* ===== Reset ===== */
+
+/* =========================
+   RESET
+========================= */
+
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+
+  font-family:
+    "Inter",
+    system-ui,
+    sans-serif;
 }
 
-/* ===== Page ===== */
+/* =========================
+   PAGE
+========================= */
+
 .welcome-container {
   min-height: 100vh;
+
   display: flex;
-  align-items: center;              /* centered now */
-  justify-content: center;          /* centered now */
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 24px;
+
   background:
-    radial-gradient(circle at top right, rgba(16,185,129,0.12), transparent 40%),
-    radial-gradient(circle at bottom left, rgba(16,185,129,0.08), transparent 45%),
-    linear-gradient(135deg, #0a0a0f, #050507);
-  color: #ffffff;
-  padding: 40px 24px;
+    radial-gradient(
+      circle at top right,
+      rgba(0,255,170,0.12),
+      transparent 28%
+    ),
+
+    radial-gradient(
+      circle at bottom left,
+      rgba(0,255,170,0.08),
+      transparent 35%
+    ),
+
+    linear-gradient(
+      135deg,
+      #02030a,
+      #050816,
+      #02030a
+    );
+
+  color: white;
 }
 
-/* ===== Content ===== */
+/* =========================
+   FLOATING GLOW
+========================= */
+
+.welcome-container::before,
+.welcome-container::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  opacity: 0.16;
+
+  z-index: 1;
+}
+
+.welcome-container::before {
+  width: 340px;
+  height: 340px;
+
+  background: #00ffaa;
+
+  top: -100px;
+  right: -60px;
+}
+
+.welcome-container::after {
+  width: 280px;
+  height: 280px;
+
+  background: #00ffaa;
+
+  bottom: -100px;
+  left: -60px;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
 .welcome-content {
-  max-width: 720px;
-  text-align: center;
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  max-width: 920px;
+
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  align-items: center;
+
+  text-align: center;
 }
 
-/* ===== Badge ===== */
+/* =========================
+   BADGE
+========================= */
+
 .welcome-badge {
-  align-self: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: #10b981;
-  background: rgba(16,185,129,0.12);
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+
   border-radius: 999px;
-  border: 1px solid rgba(16,185,129,0.25);
-  width: fit-content;
+
+  background:
+    rgba(0,255,170,0.08);
+
+  border:
+    1px solid
+    rgba(0,255,170,0.2);
+
+  color: #00ffaa;
+
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  backdrop-filter: blur(12px);
+
+  margin-bottom: 28px;
+
+  box-shadow:
+    0 8px 30px rgba(0,255,170,0.08);
 }
 
-/* ===== Title ===== */
+/* =========================
+   TITLE
+========================= */
+
 .welcome-title {
-  font-size: clamp(42px, 6vw, 72px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-size:
+    clamp(3.4rem, 8vw, 6.5rem);
+
+  font-weight: 850;
+
+  line-height: 1.02;
+
+  letter-spacing: -0.06em;
+
+  margin-bottom: 28px;
+
+  max-width: 900px;
 }
 
-/* ===== Gradient accent ===== */
+/* =========================
+   GRADIENT TEXT
+========================= */
+
 .gradient-text {
-  background: linear-gradient(135deg, #10b981, #34d399);
-  background-clip: text;
+  background:
+    linear-gradient(
+      135deg,
+      #00ffaa,
+      #00c896
+    );
+
   -webkit-background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
-/* ===== Description ===== */
+/* =========================
+   DESCRIPTION
+========================= */
+
 .welcome-text {
-  font-size: 16px;
-  color: #9ca3af;
-  line-height: 1.7;
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 760px;
+
+  color: #94a3b8;
+
+  font-size: 1.08rem;
+
+  line-height: 1.9;
+
+  margin-bottom: 44px;
 }
 
-/* ===== Actions ===== */
+/* =========================
+   STATS
+========================= */
+
+.welcome-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  margin-bottom: 46px;
+}
+
+.stat-card {
+  min-width: 190px;
+
+  padding: 24px;
+
+  border-radius: 24px;
+
+  background:
+    rgba(10,12,20,0.72);
+
+  border:
+    1px solid
+    rgba(255,255,255,0.06);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.25);
+
+  transition:
+    0.3s ease;
+}
+
+.stat-card:hover {
+  transform:
+    translateY(-4px);
+
+  border-color:
+    rgba(0,255,170,0.15);
+}
+
+.stat-card h3 {
+  color: #00ffaa;
+
+  font-size: 2rem;
+
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  color: #94a3b8;
+
+  font-size: 0.95rem;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
 .welcome-actions {
   display: flex;
-  gap: 14px;
   justify-content: center;
+  gap: 18px;
+
   flex-wrap: wrap;
-  margin-top: 10px;
 }
 
-/* ===== Primary button ===== */
-.welcome-btn {
-  padding: 14px 26px;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: 12px;
+/* shared */
+
+.welcome-btn,
+.logout-btn {
+  height: 58px;
+
+  padding: 0 34px;
+
+  border-radius: 18px;
+
   border: none;
+
+  font-size: 1rem;
+  font-weight: 700;
+
   cursor: pointer;
-  color: #ffffff;
-  background: linear-gradient(135deg, #10b981, #059669);
-  box-shadow: 0 12px 28px rgba(16,185,129,0.35);
-  transition: all 0.25s ease;
+
+  transition:
+    0.3s ease;
+}
+
+/* primary */
+
+.welcome-btn {
+  background:
+    linear-gradient(
+      135deg,
+      #00c896,
+      #00ffaa
+    );
+
+  color: #04130f;
+
+  box-shadow:
+    0 16px 40px rgba(0,255,170,0.18);
 }
 
 .welcome-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px rgba(16,185,129,0.45);
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 22px 50px rgba(0,255,170,0.25);
 }
 
-.welcome-btn:active {
-  transform: scale(0.97);
-}
+/* logout */
 
-/* ===== Secondary button ===== */
 .logout-btn {
-  padding: 14px 22px;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 12px;
-  border: 1px solid #2a2a2f;
-  background: transparent;
-  color: #9ca3af;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  background:
+    rgba(255,255,255,0.04);
+
+  border:
+    1px solid
+    rgba(255,255,255,0.08);
+
+  color: white;
 }
 
 .logout-btn:hover {
-  color: #ffffff;
-  border-color: #10b981;
+  background:
+    rgba(255,255,255,0.08);
+
+  transform:
+    translateY(-2px);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .welcome-title {
+    font-size: 3.6rem;
+  }
+
+  .welcome-text {
+    font-size: 1rem;
+  }
+
+  .stat-card {
+    width: 100%;
+  }
+
+  .welcome-btn,
+  .logout-btn {
+    width: 100%;
+  }
 }

@@ -1,89 +1,284 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
+
 import "./SignIn.css";
 
+import {
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+
+import { auth }
+from "../firebase";
+
 const SignIn = () => {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
 
-  const navigate = useNavigate();
+  const [identifier,
+    setIdentifier] =
+    useState("");
 
-  const handleSubmit = (e) => {
+  const [password,
+    setPassword] =
+    useState("");
+
+  const [error,
+    setError] =
+    useState("");
+
+  const navigate =
+    useNavigate();
+
+  // =================================
+  // HANDLE SUBMIT
+  // =================================
+
+  const handleSubmit =
+    async (e) => {
+
     e.preventDefault();
+
     setError("");
 
-    // ✅ normalize input
-    const cleanUsername = username.trim().toLowerCase();
-    const cleanPassword = password.trim();
+    // =============================
+    // CLEAN INPUTS
+    // =============================
 
-    // 🔥 get users
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const cleanIdentifier =
+      identifier
+        .trim()
+        .toLowerCase();
 
-    // 🔥 match user safely
-    const validUser = users.find(
-      (u) =>
-        (u.email?.toLowerCase() === cleanUsername ||
-          u.name?.toLowerCase() === cleanUsername) &&
-        u.password === cleanPassword
-    );
+    const cleanPassword =
+      password.trim();
 
-    if (!validUser) {
-      setError("Invalid username or password");
+    // =============================
+    // VALIDATION
+    // =============================
+
+    if (
+      !cleanIdentifier
+    ) {
+
+      setError(
+        "Email is required"
+      );
+
       return;
     }
 
-    // ✅ login success
-    localStorage.setItem("isLoggedIn", "true");
-    localStorage.setItem("currentUser", JSON.stringify(validUser));
+    if (
+      !cleanPassword
+    ) {
 
-    navigate("/welcome");
+      setError(
+        "Password is required"
+      );
+
+      return;
+    }
+
+    // =============================
+    // FIREBASE LOGIN
+    // =============================
+
+    try {
+
+      const userCredential =
+        await signInWithEmailAndPassword(
+          auth,
+          cleanIdentifier,
+          cleanPassword
+        );
+
+      const user =
+        userCredential.user;
+
+      // =============================
+      // SAVE USER
+      // =============================
+
+      localStorage.setItem(
+        "isLoggedIn",
+        "true"
+      );
+
+      localStorage.setItem(
+        "currentUser",
+        JSON.stringify({
+          uid: user.uid,
+          email: user.email,
+          name:
+            user.displayName ||
+            "User",
+        })
+      );
+
+      // =============================
+      // SUCCESS
+      // =============================
+
+      navigate("/welcome");
+
+    } catch (error) {
+
+      console.log(error);
+
+      // =============================
+      // FIREBASE ERRORS
+      // =============================
+
+      if (
+        error.code ===
+        "auth/invalid-email"
+      ) {
+
+        setError(
+          "Invalid email address"
+        );
+
+      } else if (
+        error.code ===
+        "auth/user-not-found"
+      ) {
+
+        setError(
+          "No account found"
+        );
+
+      } else if (
+        error.code ===
+        "auth/wrong-password"
+      ) {
+
+        setError(
+          "Incorrect password"
+        );
+
+      } else if (
+        error.code ===
+        "auth/invalid-credential"
+      ) {
+
+        setError(
+          "Invalid email or password"
+        );
+
+      } else {
+
+        setError(
+          error.message
+        );
+      }
+    }
   };
 
   return (
+
     <div className="signin-container">
-      <form className="signin-form" onSubmit={handleSubmit}>
+
+      <form
+        className="signin-form"
+        onSubmit={handleSubmit}
+      >
+
         <div className="signin-header">
-          <h2>Welcome Back</h2>
-          <p>Sign in to continue to SkillsBridge</p>
+
+          <h2>
+            Welcome Back
+          </h2>
+
+          <p>
+            Sign in to continue
+            to SkillsBridge
+          </p>
+
         </div>
 
-        {error && <p className="error-text">{error}</p>}
+        {error && (
+
+          <p className="error-text">
+
+            {error}
+
+          </p>
+        )}
+
+        {/* EMAIL */}
 
         <div className="input-group">
+
           <input
-            type="text"
-            placeholder="Username or Email"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            type="email"
+            placeholder="Email Address"
+            value={identifier}
+            onChange={(e) =>
+              setIdentifier(
+                e.target.value
+              )
+            }
             required
           />
+
         </div>
 
+        {/* PASSWORD */}
+
         <div className="input-group">
+
           <input
             type="password"
             placeholder="Password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) =>
+              setPassword(
+                e.target.value
+              )
+            }
             required
           />
+
         </div>
 
-        <button type="submit" className="signin-btn">
+        {/* BUTTON */}
+
+        <button
+          type="submit"
+          className="signin-btn"
+        >
           Sign In
         </button>
 
-        <Link to="/forgot-password" className="forgot-link">
+        {/* FORGOT PASSWORD */}
+
+        <Link
+          to="/forgot-password"
+          className="forgot-link"
+        >
           Forgot Password?
         </Link>
 
+        {/* SIGNUP */}
+
         <p className="signup-redirect">
-          Don’t have an account? <Link to="/signup">Sign up</Link>
+
+          Don’t have an account?{" "}
+
+          <Link to="/signup">
+
+            Sign up
+
+          </Link>
+
         </p>
+
       </form>
+
     </div>
   );
 };
 
 export default SignIn;
+

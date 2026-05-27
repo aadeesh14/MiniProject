@@ -1,79 +1,306 @@
-import { useLocation } from "react-router-dom";
-import "./Temp.css";
+import { useState } from "react";
+
+import { useNavigate } from "react-router-dom";
+
+import "../pages/Temp.css";
+
+import HomeTab from "../components/dashboard/HomeTab";
+import LearnTab from "../components/dashboard/LearnTab";
+import AboutTab from "../components/dashboard/AboutTab";
+import JobSection from "../components/JobSection";
+
+import { skillTopics }
+from "../Data/skillTopics";
 
 const Dashboard = () => {
-  const location = useLocation();
-  const data = location.state || {};
 
-  const {
-    skill,
-    completionPercentage = 0,
-    experience,
-    completedTopics = [],
-  } = data;
+  const navigate =
+    useNavigate();
+
+  const [
+    activeTab,
+    setActiveTab,
+  ] = useState("home");
+
+  // =================================
+  // USER
+  // =================================
+
+  const user =
+    JSON.parse(
+      localStorage.getItem(
+        "currentUser"
+      )
+    ) || {};
+
+  // =================================
+  // ONBOARDING DATA
+  // =================================
+
+  const onboardingData =
+    JSON.parse(
+      localStorage.getItem(
+        "onboardingData"
+      )
+    ) || {};
+
+  // =================================
+  // SKILL
+  // =================================
+
+  const skill =
+    onboardingData.skill ||
+    "dsa";
+
+  const skillNameMap = {
+
+    dsa:
+      "Data Structures & Algorithms",
+
+    "web-development":
+      "Web Development",
+
+    "data-science":
+      "Data Science",
+
+    "ai-ml":
+      "Artificial Intelligence & Machine Learning",
+
+    cybersecurity:
+      "Cybersecurity",
+  };
+
+  const skillName =
+    skillNameMap[skill] || skill;
+
+  // =================================
+  // USER SELECTED TOPICS
+  // =================================
+
+  const selectedTopics =
+    onboardingData.topics || [];
+
+  // =================================
+  // ALL TOPICS OF SKILL
+  // =================================
+
+  const allTopics =
+    skillTopics[skill]?.topics || [];
+
+  // =================================
+  // RECOMMENDED TOPICS
+  // (Incomplete Topics)
+  // =================================
+
+  const recommendedTopics =
+    allTopics.filter(
+
+      (topic) =>
+
+        !selectedTopics.includes(
+          topic
+        )
+    );
+
+  // =================================
+  // EXPERIENCE
+  // =================================
+
+  const experience =
+    onboardingData.experience ||
+    "Beginner";
+
+  // =================================
+  // COMPLETION
+  // =================================
+
+  const completionPercentage =
+    onboardingData.completionPercentage ||
+    0;
+
+  // =================================
+  // LOGOUT
+  // =================================
+
+  const handleLogout = () => {
+
+    localStorage.removeItem(
+      "currentUser"
+    );
+
+    localStorage.removeItem(
+      "onboardingData"
+    );
+
+    localStorage.removeItem(
+      "isLoggedIn"
+    );
+
+    navigate("/signin");
+  };
 
   return (
+
     <div className="quiz-container">
+
+      {/* BACKGROUND ORBS */}
+
+      <div className="bg-orb orb1" />
+      <div className="bg-orb orb2" />
+      <div className="bg-orb orb3" />
+
       <div className="dashboard-inner">
-        <h1 className="quiz-title">
-          Your <span className="quiz-accent">Dashboard</span>
-        </h1>
 
-        {/* ===== Top Cards ===== */}
-        <div className="options-grid dashboard-cards">
+        {/* HEADER */}
 
-          {/* Skill */}
-          <div className="option-card stat-card">
-            <h3>Selected Skill</h3>
-            <p className="stat-value">{skill?.toUpperCase()}</p>
+        <div className="dashboard-header">
+
+          <h1 className="dashboard-greeting">
+
+            <span className="hello-text">
+
+              Hello
+
+            </span>{" "}
+
+            <span className="user-name">
+
+              {user.name || "User"}
+
+            </span>
+
+          </h1>
+
+          {/* TABS */}
+
+          <div className="dashboard-tabs">
+
+            <button
+              className={`tab ${
+                activeTab === "home"
+                  ? "active"
+                  : ""
+              }`}
+              onClick={() =>
+                setActiveTab("home")
+              }
+            >
+
+              Home
+
+            </button>
+
+            <button
+              className={`tab ${
+                activeTab === "learn"
+                  ? "active"
+                  : ""
+              }`}
+              onClick={() =>
+                setActiveTab("learn")
+              }
+            >
+
+              Learn
+
+            </button>
+
+            <button
+              className={`tab ${
+                activeTab === "jobs"
+                  ? "active"
+                  : ""
+              }`}
+              onClick={() =>
+                setActiveTab("jobs")
+              }
+            >
+
+              Jobs
+
+            </button>
+
+            <button
+              className={`tab ${
+                activeTab === "about"
+                  ? "active"
+                  : ""
+              }`}
+              onClick={() =>
+                setActiveTab("about")
+              }
+            >
+
+              About
+
+            </button>
+
           </div>
 
-          {/* Completion */}
-          <div className="option-card stat-card">
-            <h3>Completion Percentage</h3>
-
-            <p className="stat-value big">
-              {completionPercentage}%
-            </p>
-
-            <div className="progress-wrapper">
-              <div
-                className="progress-bar"
-                style={{
-                  width: `${completionPercentage}%`,
-                  background:
-                    completionPercentage >= 75
-                      ? "linear-gradient(90deg,#10b981,#059669)"
-                      : completionPercentage >= 40
-                      ? "linear-gradient(90deg,#facc15,#eab308)"
-                      : "linear-gradient(90deg,#ef4444,#dc2626)",
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Experience */}
-          <div className="option-card stat-card">
-            <h3>Experience Level</h3>
-            <p className="stat-value">{experience}</p>
-          </div>
         </div>
 
-        {/* ===== Topics ===== */}
-        <div className="question-block">
-          <h3>Completed Topics</h3>
+        {/* HOME */}
 
-          <div className="options-grid topics-grid">
-            {completedTopics.map((topic) => (
-              <div key={topic} className="topic-pill">
-                {topic}
-              </div>
-            ))}
-          </div>
-        </div>
+        {activeTab === "home" && (
+
+          <HomeTab
+
+            skillName={
+              skillName
+            }
+
+            completionPercentage={
+              completionPercentage
+            }
+
+            experience={
+              experience
+            }
+
+            selectedTopics={
+              selectedTopics
+            }
+
+            recommendedTopics={
+              recommendedTopics
+            }
+          />
+        )}
+
+        {/* LEARN */}
+
+        {activeTab === "learn" && (
+
+          <LearnTab
+            skill={skill}
+          />
+        )}
+
+        {/* JOBS */}
+
+        {activeTab === "jobs" && (
+
+          <JobSection
+            skill={skill}
+          />
+        )}
+
+        {/* ABOUT */}
+
+        {activeTab === "about" && (
+
+          <AboutTab
+            handleLogout={
+              handleLogout
+            }
+          />
+        )}
+
       </div>
+
     </div>
   );
 };
 
 export default Dashboard;
+

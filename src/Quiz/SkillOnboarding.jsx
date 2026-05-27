@@ -1,181 +1,393 @@
-import { useParams, useLocation, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import {
+useParams,
+useNavigate,
+} from "react-router-dom";
+
+import {
+useState,
+} from "react";
+
 import "./QuizIntro.css";
-import { skillTopics } from "../Data/skillTopics";
+
+import {
+skillTopics,
+} from "../Data/skillTopics";
 
 const SkillOnboarding = () => {
-  const { skill } = useParams();
-  const location = useLocation();
-  const navigate = useNavigate();
 
-  const previousData = location.state || {};
+const { skill } =
+useParams();
 
-  const [experience, setExperience] = useState("");
-  const [selectedTopics, setSelectedTopics] = useState([]);
-  const [specialization, setSpecialization] = useState("");
+const navigate =
+useNavigate();
 
-  const experienceOptions = [
-    "Just Started",
-    "1-3 months",
-    "6+ months",
-    "1+ year",
-  ];
+// =================================
+// STATES
+// =================================
 
-  const skillData = skillTopics[skill] || {};
+const [
+experience,
+setExperience,
+] = useState("");
 
-  const toggleTopic = (topic) => {
-    setSelectedTopics((prev) =>
-      prev.includes(topic)
-        ? prev.filter((t) => t !== topic)
-        : [...prev, topic]
+const [
+selectedTopics,
+setSelectedTopics,
+] = useState([]);
+
+const [
+loading,
+setLoading,
+] = useState(false);
+
+// =================================
+// EXPERIENCE OPTIONS
+// =================================
+
+const experienceOptions = [
+"Beginner",
+"Intermediate",
+"Advanced",
+];
+
+// =================================
+// SKILL DATA
+// =================================
+
+const skillData =
+skillTopics[skill] || {};
+
+const topics =
+skillData.topics || [];
+
+// =================================
+// TOGGLE TOPICS
+// =================================
+
+const toggleTopic = (
+topic
+) => {
+
+setSelectedTopics(
+  (prev) =>
+
+    prev.includes(topic)
+
+      ? prev.filter(
+          (t) =>
+            t !== topic
+        )
+
+      : [...prev, topic]
+);
+
+
+};
+
+// =================================
+// COMPLETION %
+// =================================
+
+const calculateCompletion =
+() => {
+
+
+  return Math.min(
+
+    Math.floor(
+
+      (
+        selectedTopics.length /
+
+        Math.max(
+          topics.length,
+          1
+        )
+
+      ) * 100
+    ),
+
+    100
+  );
+};
+
+
+// =================================
+// HANDLE FINISH
+// =================================
+
+const handleFinish =
+async () => {
+  if (
+    !experience ||
+    selectedTopics.length === 0
+  ) {
+
+    alert(
+      "Please complete all fields"
     );
+
+    return;
+  }
+
+  setLoading(true);
+
+  // =============================
+  // CURRENT USER
+  // =============================
+
+  const currentUser =
+    JSON.parse(
+      localStorage.getItem(
+        "currentUser"
+      )
+    );
+
+  // =============================
+  // FINAL DATA
+  // =============================
+
+  const finalData = {
+
+    name:
+      currentUser?.name ||
+      "Unknown User",
+
+    email:
+      currentUser?.email ||
+      "No Email",
+
+    skill,
+
+    experience,
+
+    // =============================
+    // FIXED
+    // =============================
+
+    topics:
+      selectedTopics,
+
+    completionPercentage:
+      calculateCompletion(),
   };
 
-  // 🔥 completion calculation (kept your logic, just cleaned)
-  const calculateCompletion = () => {
-    const experienceScoreMap = {
-      "Just Started": 0.1,
-      "1-3 months": 0.4,
-      "6+ months": 0.7,
-      "1+ year": 1,
-    };
+  try {
 
-    const experienceScore = experienceScoreMap[experience] || 0;
+    // =========================
+    // SAVE TO BACKEND
+    // =========================
 
-    const totalItems =
-      skill === "web-development"
-        ? skillData.technologies?.length || 0
-        : skillData.topics?.length || 0;
+    const response =
+      await fetch(
 
-    const topicCompletionScore =
-      totalItems > 0 ? selectedTopics.length / totalItems : 0;
+        "http://localhost:5000/api/quiz/save-result",
 
-    const finalScore =
-      experienceScore * 0.3 + topicCompletionScore * 0.7;
+        {
+          method: "POST",
 
-    return Math.min(100, Math.round(finalScore * 100));
-  };
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
 
-  const handleFinish = () => {
-    if (!experience || selectedTopics.length === 0) return;
+          body: JSON.stringify(
+            finalData
+          ),
+        }
+      );
 
-    const completionPercentage = calculateCompletion();
+    const data =
+      await response.json();
 
-    const finalData = {
-      ...previousData,
-      skill,
-      experience,
-      specialization:
-        skill === "web-development" ? specialization : null,
-      completedTopics: selectedTopics,
-      completionPercentage,
-    };
+    console.log(
+      "Saved Successfully:",
+      data
+    );
 
-    navigate("/dashboard", { state: finalData });
-  };
+    // =========================
+    // SAVE LOCAL STORAGE
+    // =========================
 
-  return (
-    <div className="quiz-container">
-      <div className="quiz-inner">
-        {/* progress */}
-        <div className="progress-bar">
-          <div className="progress-fill step-3" />
-        </div>
+    localStorage.setItem(
+      "onboardingData",
 
-        {/* header */}
-        <div className="quiz-header">
-          <div className="quiz-badge">Final Step</div>
+      JSON.stringify(
+        finalData
+      )
+    );
 
-          <h1 className="quiz-title">
-            {skill?.toUpperCase()}{" "}
-            <span className="quiz-accent">Deep Dive</span>
-          </h1>
+    // =========================
+    // SUCCESS
+    // =========================
 
-          <p className="quiz-subtext">
-            Help us understand your current preparation level.
-          </p>
-        </div>
+    alert(
+      "Roadmap Generated Successfully"
+    );
 
-        {/* Experience */}
-        <div className="question-block">
-          <h3>
-            Since when are you practicing {skill?.toUpperCase()}?
-          </h3>
-          <div className="options-grid">
-            {experienceOptions.map((opt) => (
-              <button
-                key={opt}
-                className={`option-card ${
-                  experience === opt ? "active" : ""
-                }`}
-                onClick={() => setExperience(opt)}
-              >
-                {opt}
-              </button>
-            ))}
-          </div>
-        </div>
+    navigate(
+      "/dashboard"
+    );
 
-        {/* Web specialization */}
-        {skill === "web-development" && (
-          <div className="question-block">
-            <h3>What area do you focus on?</h3>
-            <div className="options-grid">
-              {skillData.specialization?.map((opt) => (
-                <button
-                  key={opt}
-                  className={`option-card ${
-                    specialization === opt ? "active" : ""
-                  }`}
-                  onClick={() => setSpecialization(opt)}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </div>
+  } catch (error) {
+
+    console.log(
+      "Backend Error:",
+      error
+    );
+
+    alert(
+      "Something went wrong"
+    );
+
+  } finally {
+
+    setLoading(false);
+  }
+};
+
+
+return (
+
+<div className="quiz-container">
+
+  <div className="quiz-inner">
+
+    {/* HEADER */}
+
+    <div className="quiz-header">
+
+      <div className="quiz-badge">
+        Final Step
+      </div>
+
+      <h1 className="quiz-title">
+
+        {skill
+          ?.replace("-", " ")
+          .toUpperCase()}{" "}
+
+        <span className="quiz-accent">
+
+          Deep Dive
+
+        </span>
+
+      </h1>
+
+      <p className="quiz-subtext">
+
+        Help us understand your
+        current preparation level.
+
+      </p>
+
+    </div>
+
+    {/* EXPERIENCE */}
+
+    <div className="question-block">
+
+      <h3>
+        Experience Level
+      </h3>
+
+      <div className="options-grid">
+
+        {experienceOptions.map(
+          (option) => (
+
+            <button
+              key={option}
+
+              className={`option-card ${
+                experience === option
+                  ? "active"
+                  : ""
+              }`}
+
+              onClick={() =>
+                setExperience(
+                  option
+                )
+              }
+            >
+
+              {option}
+
+            </button>
+          )
         )}
 
-        {/* Topics */}
-        <div className="question-block">
-          <h3>
-            {skill === "web-development"
-              ? "Which technologies do you know?"
-              : "Which topics have you completed?"}
-          </h3>
-
-          <div className="options-grid">
-            {(skill === "web-development"
-              ? skillData.technologies
-              : skillData.topics
-            )?.map((item) => (
-              <button
-                key={item}
-                className={`option-card ${
-                  selectedTopics.includes(item) ? "active" : ""
-                }`}
-                onClick={() => toggleTopic(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <button
-          className="continue-btn"
-          disabled={
-            !experience ||
-            selectedTopics.length === 0 ||
-            (skill === "web-development" && !specialization)
-          }
-          onClick={handleFinish}
-        >
-          Generate Roadmap →
-        </button>
       </div>
+
     </div>
-  );
+
+    {/* TOPICS */}
+
+    <div className="question-block">
+
+      <h3>
+        Select Completed Topics
+      </h3>
+
+      <div className="options-grid topics-grid">
+
+        {topics.map(
+          (topic) => (
+
+            <button
+              key={topic}
+
+              className={`option-card ${
+                selectedTopics.includes(
+                  topic
+                )
+                  ? "active"
+                  : ""
+              }`}
+
+              onClick={() =>
+                toggleTopic(
+                  topic
+                )
+              }
+            >
+
+              {topic}
+
+            </button>
+          )
+        )}
+
+      </div>
+
+    </div>
+
+    {/* BUTTON */}
+
+    <button
+      className="continue-btn"
+
+      onClick={
+        handleFinish
+      }
+
+      disabled={loading}
+    >
+
+      {loading
+        ? "Generating..."
+        : "Generate Roadmap →"}
+
+    </button>
+
+  </div>
+
+</div>
+
+
+);
 };
 
 export default SkillOnboarding;

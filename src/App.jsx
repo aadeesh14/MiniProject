@@ -1,4 +1,10 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
 import SignupPage from "./Authentication/SignUpPage.jsx";
 import SignIn from "./Authentication/SignIn.jsx";
@@ -11,39 +17,155 @@ import QuizIntro from "./Quiz/QuizIntro.jsx";
 import QuizIntro2 from "./Quiz/QuizIntro2.jsx";
 import SkillOnboarding from "./Quiz/SkillOnboarding.jsx";
 
+// =================================
+// PROTECTED ROUTE
+// =================================
+
+const ProtectedRoute = ({
+  children,
+}) => {
+  const currentUser =
+    JSON.parse(
+      localStorage.getItem(
+        "currentUser"
+      )
+    );
+
+  return currentUser ? (
+    children
+  ) : (
+    <Navigate
+      to="/signin"
+      replace
+    />
+  );
+};
 
 const App = () => {
-  const hasSignedUp = localStorage.getItem("hasSignedUp");
+  const currentUser =
+    JSON.parse(
+      localStorage.getItem(
+        "currentUser"
+      )
+    );
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/MiniProject">
+
       <Routes>
-        {/* ROOT decides entry */}
+
+        {/* ROOT */}
+
         <Route
           path="/"
           element={
-            hasSignedUp
-              ? <Navigate to="/signin" replace />
-              : <Navigate to="/signup" replace />
+            currentUser ? (
+              <Navigate
+                to="/dashboard"
+                replace
+              />
+            ) : (
+              <Navigate
+                to="/signin"
+                replace
+              />
+            )
           }
         />
 
-        {/* Auth pages (UNGUARDED) */}
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="/signin" element={<SignIn />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/welcome" element={<Welcome />} />
-        
+        {/* AUTH ROUTES */}
 
-        {/* Quiz */}
-        <Route path="/quiz-intro" element={<QuizIntro />} />
-        <Route path="/quiz-intro-2" element={<QuizIntro2 />} />
-        <Route path="/onboarding/:skill" element={<SkillOnboarding />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/signup"
+          element={<SignupPage />}
+        />
+
+        <Route
+          path="/signin"
+          element={<SignIn />}
+        />
+
+        <Route
+          path="/forgot-password"
+          element={
+            <ForgotPassword />
+          }
+        />
+
+        {/* PROTECTED */}
+
+        <Route
+          path="/welcome"
+          element={
+            <ProtectedRoute>
+
+              <Welcome />
+
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/quiz-intro"
+          element={
+            <ProtectedRoute>
+
+              <QuizIntro />
+
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/quiz-intro-2"
+          element={
+            <ProtectedRoute>
+
+              <QuizIntro2 />
+
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/onboarding/:skill"
+          element={
+            <ProtectedRoute>
+
+              <SkillOnboarding />
+
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+
+              <Dashboard />
+
+            </ProtectedRoute>
+          }
+        />
+
+        {/* FALLBACK */}
+
+        <Route
+          path="*"
+          element={
+            <Navigate
+              to="/"
+              replace
+            />
+          }
+        />
 
       </Routes>
+
     </BrowserRouter>
   );
 };
 
 export default App;
+
